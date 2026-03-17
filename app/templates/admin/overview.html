@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Admin{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Admin console</p>
+    <h1>Model operations</h1>
+    <p class="lead">Manage training artifacts and system health.</p>
+  </div>
+</section>
+
+<section class="panel-grid">
+  <div class="panel">
+    <h3>System snapshot</h3>
+    <ul class="meta-list">
+      <li><strong>Registered users:</strong> {{ user_count }}</li>
+      <li><strong>Predictions stored:</strong> {{ prediction_count }}</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Model status</h3>
+    {% if model_ready %}
+      <p class="status good">Model ready.</p>
+      {% if meta %}
+        <ul class="meta-list">
+          <li><strong>Target:</strong> {{ meta.target }}</li>
+          <li><strong>Features:</strong> {{ meta.features | length }}</li>
+          <li><strong>Trained:</strong> {{ meta.trained_at }}</li>
+        </ul>
+      {% endif %}
+    {% else %}
+      <p class="status warn">Model not trained.</p>
+      <p>Run training from the command line:</p>
+      <code>python scripts/train_model.py --dataset data/your_dataset.csv --target your_target_column</code>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

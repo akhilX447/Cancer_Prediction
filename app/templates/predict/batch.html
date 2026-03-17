@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Batch{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Batch scoring</p>
+    <h1>Upload a CSV for batch predictions</h1>
+    <p class="lead">Your CSV must include the same feature columns used during model training.</p>
+  </div>
+</section>
+
+{% if not model_ready %}
+  <div class="panel">
+    <p class="status warn">No trained model detected yet.</p>
+    <p>Train your model with the included script, then return here to run batch predictions.</p>
+    <code>python scripts/train_model.py --dataset data/your_dataset.csv --target your_target_column</code>
+  </div>
+{% else %}
+  <form class="panel" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label class="file-input">
+      <span>Choose CSV file</span>
+      <input type="file" name="file" accept=".csv" required />
+    </label>
+    <button class="btn primary" type="submit">Run batch prediction</button>
+  </form>
+
+  {% if download_filename %}
+    <div class="panel">
+      <h3>Download</h3>
+      <a class="btn ghost" href="{{ url_for('predict.download_batch', filename=download_filename) }}">Download results CSV</a>
+    </div>
+  {% endif %}
+
+  {% if preview_rows %}
+    <div class="panel">
+      <h3>Preview</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              {% for key in preview_rows[0].keys() %}
+                <th>{{ key }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in preview_rows %}
+              <tr>
+                {% for value in row.values() %}
+                  <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual env
+.venv/
+venv/
+
+# Environment
+.env
+
+# Local data and artifacts
+instance/
+data/
+*.db
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store

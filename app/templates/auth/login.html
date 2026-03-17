@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Sign in{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+  <h1>Sign in</h1>
+  <p>Access your model workspace and predictions.</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>
+      <span>Email</span>
+      {{ form.email(class_="input") }}
+    </label>
+    <label>
+      <span>Password</span>
+      {{ form.password(class_="input") }}
+    </label>
+    <label class="checkbox">
+      {{ form.remember() }}
+      <span>Remember me</span>
+    </label>
+    {{ form.submit(class_="btn primary") }}
+  </form>
+  <p class="muted">No account yet? <a href="{{ url_for('auth.register') }}">Create one</a>.</p>
+</section>
+{% endblock %}

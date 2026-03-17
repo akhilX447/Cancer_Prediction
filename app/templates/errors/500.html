@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Error{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Something went wrong</h1>
+  <p>We encountered an unexpected error. Please try again shortly.</p>
+  <a class="btn ghost" href="{{ url_for('main.home') }}">Return home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+Flask
+Flask-Login
+Flask-WTF
+Flask-SQLAlchemy
+python-dotenv
+PyMySQL
+email-validator
+pandas
+numpy
+scikit-learn
+joblib
+waitress

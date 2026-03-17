@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Unauthorized{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Authentication required</h1>
+  <p>Please sign in to access this page.</p>
+  <a class="btn primary" href="{{ url_for('auth.login') }}">Sign in</a>
+</section>
+{% endblock %}

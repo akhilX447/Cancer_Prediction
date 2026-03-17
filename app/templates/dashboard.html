@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Dashboard</p>
+    <h1>Welcome, {{ current_user.full_name }}.</h1>
+    <p class="lead">Track model health, review predictions, and manage your workflow.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn ghost" href="{{ url_for('predict.predict') }}">New prediction</a>
+    <a class="btn primary" href="{{ url_for('predict.batch') }}">Batch scoring</a>
+  </div>
+</section>
+
+<section class="panel-grid">
+  <div class="panel">
+    <h3>Model readiness</h3>
+    {% if model_ready %}
+      <p class="status good">Model loaded and ready.</p>
+      {% if meta %}
+        <ul class="meta-list">
+          <li><strong>Features:</strong> {{ meta.features | length }}</li>
+          <li><strong>Target:</strong> {{ meta.target }}</li>
+          <li><strong>Trained:</strong> {{ meta.trained_at }}</li>
+        </ul>
+        {% if meta.metrics %}
+          <div class="metric-grid">
+            {% for key, value in meta.metrics.items() %}
+              <div class="metric">
+                <span>{{ key }}</span>
+                <strong>{{ "%.3f"|format(value) if value is number else value }}</strong>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endif %}
+    {% else %}
+      <p class="status warn">No trained model detected.</p>
+      <p>Run the training script with your Kaggle dataset to enable predictions.</p>
+      <code>python scripts/train_model.py --dataset data/your_dataset.csv --target your_target_column</code>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h3>Recent predictions</h3>
+    {% if predictions %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Prediction</th>
+            <th>Probability</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in predictions %}
+            <tr>
+              <td>{{ item.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+              <td>{{ item.prediction }}</td>
+              <td>{{ "%.3f"|format(item.probability) if item.probability is not none else "-" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No predictions yet. Run a manual or batch prediction to populate this feed.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

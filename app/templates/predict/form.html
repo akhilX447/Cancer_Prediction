@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}OncoLens | Predict{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Prediction</p>
+    <h1>Single patient prediction</h1>
+    <p class="lead">Enter numeric features from your Kaggle dataset to generate a prediction.</p>
+  </div>
+</section>
+
+{% if not model_ready %}
+  <div class="panel">
+    <p class="status warn">No trained model detected yet.</p>
+    <p>Train your model with the included script, then return here to run predictions.</p>
+    <code>python scripts/train_model.py --dataset data/your_dataset.csv --target your_target_column</code>
+  </div>
+{% else %}
+  <form class="panel" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="input-grid">
+      {% for feature in features %}
+        <label>
+          <span>{{ feature }}</span>
+          <input type="number" step="any" name="{{ feature }}" required />
+        </label>
+      {% endfor %}
+    </div>
+    <button class="btn primary" type="submit">Run prediction</button>
+  </form>
+
+  {% if result %}
+    <div class="panel result">
+      <h3>Prediction result</h3>
+      <p class="result-value">{{ result }}</p>
+      {% if probability is not none %}
+        <p>Confidence: {{ "%.3f"|format(probability) }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}
